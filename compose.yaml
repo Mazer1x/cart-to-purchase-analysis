@@ -1,0 +1,131 @@
+name: ecommerce
+
+services:
+  # Docker seeds a new named volume from the CSV files embedded in the image.
+  # This must finish before PostgreSQL imports the files on its first start.
+  data-init:
+    build:
+      context: ./jupyter
+    image: ecommerce-jupyter:latest
+    network_mode: none
+    volumes:
+      - cosmetics_data:/home/jovyan/datasets/cosmetics
+    command:
+      - python
+      - -c
+      - |
+        from pathlib import Path
+        path = Path("/home/jovyan/datasets/cosmetics")
+        names = ["2019-Oct.csv", "2019-Nov.csv", "2019-Dec.csv", "2020-Jan.csv", "2020-Feb.csv"]
+        for name in names:
+            file = path / name
+            assert file.is_file() and file.stat().st_size > 0, f"Missing or empty CSV: {file}"
+        print("Dataset volume is ready: 5 CSV files")
+    restart: "no"
+
+  postgres:
+    image: postgres:18.6
+    env_file:
+      - .env
+    volumes:
+      - postgres_data:/var/lib/postgresql
+      - cosmetics_data:/data:ro
+      - ./postgres/init:/docker-entrypoint-initdb.d:ro
+    depends_on:
+      data-init:
+        condition: service_completed_successfully
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U ${POSTGRES_USER} -d ${POSTGRES_DB}"]
+      interval: 5s
+      timeout: 3s
+      retries: 10
+    restart: unless-stopped
+
+  jupyter:
+    build:
+      context: ./jupyter
+    image: ecommerce-jupyter:latest
+    ports:
+      - "127.0.0.1:8888:8888"
+    environment:
+      PGHOST: postgres
+      PGPORT: "5432"
+      PGDATABASE: ${POSTGRES_DB}
+      PGUSER: ${POSTGRES_USER}
+      PGPASSWORD: ${POSTGRES_PASSWORD}
+    volumes:
+      - ./notebooks:/home/jovyan/work
+      - cosmetics_data:/home/jovyan/work/data:ro
+      - ./jupyter/ipython_config.py:/home/jovyan/.ipython/profile_default/ipython_config.py:ro
+    depends_on:
+      postgres:
+        condition: service_healthy
+    restart: unless-stopped
+
+  superset-init:
+    build:
+      context: ./superset
+    image: ecommerce-superset:latest
+    env_file:
+      - .env
+    environment:
+      SUPERSET_CONFIG_PATH: /app/pythonpath/superset_config.py
+    secrets:
+      - superset_secret_key
+      - superset_admin_password
+    volumes:
+      - ./superset/superset_config.py:/app/pythonpath/superset_config.py:ro
+      - ./superset/init_superset.py:/app/init_superset.py:ro
+    depends_on:
+      postgres:
+        condition: service_healthy
+    command:
+      - /bin/sh
+      - -ec
+      - |
+        superset db upgrade
+        python /app/init_superset.py
+        superset init
+    restart: "no"
+
+  superset:
+    build:
+      context: ./superset
+    image: ecommerce-superset:latest
+    env_file:
+      - .env
+    environment:
+      SUPERSET_CONFIG_PATH: /app/pythonpath/superset_config.py
+    secrets:
+      - superset_secret_key
+    volumes:
+      - ./superset/superset_config.py:/app/pythonpath/superset_config.py:ro
+    ports:
+      - "127.0.0.1:8080:8088"
+    depends_on:
+      postgres:
+        condition: service_healthy
+      superset-init:
+        condition: service_completed_successfully
+    healthcheck:
+      test: ["CMD", "python", "-c", "import urllib.request; urllib.request.urlopen('http://127.0.0.1:8088/health', timeout=2)"]
+      interval: 10s
+      timeout: 5s
+      retries: 20
+    restart: unless-stopped
+
+volumes:
+  cosmetics_data:
+    name: ecommerce_cosmetics_data
+  postgres_data:
+    name: ecommerce_postgres_data
+
+networks:
+  default:
+    name: ecommerce_network
+
+secrets:
+  superset_secret_key:
+    file: ./secrets/superset_secret_key
+  superset_admin_password:
+    file: ./secrets/superset_admin_password

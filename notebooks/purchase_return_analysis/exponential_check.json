@@ -1,0 +1,89 @@
+{
+  "buyers": 110518.0,
+  "horizon_days": 90,
+  "exponential_rate_per_day": 0.00359697052188249,
+  "exponential_mean_days": 278.0117306818088,
+  "exponential_conditional_24h": 0.003590509172830436,
+  "comparison": [
+    {
+      "day": 1,
+      "km_repeat": 0.02093066563815571,
+      "exponential_repeat": 0.003590509172830436
+    },
+    {
+      "day": 7,
+      "km_repeat": 0.05183557073786438,
+      "exponential_repeat": 0.024864451605798976
+    },
+    {
+      "day": 17,
+      "km_repeat": 0.09310776752325878,
+      "exponential_repeat": 0.05931646104088695
+    },
+    {
+      "day": 30,
+      "km_repeat": 0.13723830834861062,
+      "exponential_repeat": 0.10229081956743524
+    },
+    {
+      "day": 60,
+      "km_repeat": 0.2068755716271724,
+      "exponential_repeat": 0.19411822736709294
+    },
+    {
+      "day": 90,
+      "km_repeat": 0.2474030467608751,
+      "exponential_repeat": 0.2765525343641705
+    }
+  ],
+  "interval_rates": [
+    {
+      "start_day": 0,
+      "end_day": 1,
+      "events": 2309.0,
+      "risk_person_days": 108713.11248842592,
+      "rate_per_day": 0.021239388213135986,
+      "equivalent_conditional_24h": 0.021015420853064515
+    },
+    {
+      "start_day": 1,
+      "end_day": 7,
+      "events": 3342.0,
+      "risk_person_days": 624383.3037847222,
+      "rate_per_day": 0.005352481368003188,
+      "equivalent_conditional_24h": 0.005338182362700783
+    },
+    {
+      "start_day": 7,
+      "end_day": 17,
+      "events": 4274.0,
+      "risk_person_days": 959052.7839814815,
+      "rate_per_day": 0.0044564804684228175,
+      "equivalent_conditional_24h": 0.0044465650940326285
+    },
+    {
+      "start_day": 17,
+      "end_day": 30,
+      "events": 4244.0,
+      "risk_person_days": 1105043.8085532407,
+      "rate_per_day": 0.0038405717195559718,
+      "equivalent_conditional_24h": 0.0038332061563310926
+    },
+    {
+      "start_day": 30,
+      "end_day": 60,
+      "events": 5695.0,
+      "risk_person_days": 1996688.0541087964,
+      "rate_per_day": 0.0028522232044614062,
+      "equivalent_conditional_24h": 0.0028481594803249077
+    },
+    {
+      "start_day": 60,
+      "end_day": 90,
+      "events": 2541.0,
+      "risk_person_days": 1434971.7630092592,
+      "rate_per_day": 0.0017707665513022391,
+      "equivalent_conditional_24h": 0.0017691996692098533
+    }
+  ]
+}

@@ -1,0 +1,17 @@
+block_days,horizon_days,blocks,informative_blocks,noninformative_blocks,common_windows_in_informative_blocks,common_windows_in_full_informative_blocks,all_blocks_rule_defined
+7,7,18,17,1,[],[],False
+7,14,18,17,1,[],[],False
+7,21,18,17,1,[],[],False
+7,28,18,17,1,[],[],False
+14,7,9,9,0,[],[],True
+14,14,9,9,0,[],[],True
+14,21,9,9,0,[],[],True
+14,28,9,9,0,[],[],True
+21,7,6,6,0,[],[],True
+21,14,6,6,0,[],[],True
+21,21,6,6,0,[],[],True
+21,28,6,6,0,[],[],True
+28,7,5,5,0,[],[],True
+28,14,5,5,0,[],[],True
+28,21,5,5,0,[],[],True
+28,28,5,5,0,[],[],True

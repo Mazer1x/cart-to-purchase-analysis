@@ -1,0 +1,64 @@
+.dashboard-content { background: #f5f6fa; }
+.dashboard-content .dashboard-component-chart-holder {
+  border: 1px solid #e6e8f1;
+  background: #fff;
+  border-radius: 16px;
+  box-shadow: 0 3px 12px rgba(34, 41, 72, .045);
+}
+.dashboard-content .chart-header { padding: 6px 6px 0; color: #242d49; }
+
+__TREE__ { --accent: #5744a3; }
+__FIRST__ { --accent: #6647b0; }
+__KEPT__ { --accent: #245c9e; }
+__RETURNED__ { --accent: #136c69; }
+__FLOW__ { --accent: #5744a3; }
+
+:is(__TREE__, __FIRST__, __KEPT__, __RETURNED__, __FLOW__) table {
+  table-layout: fixed;
+  width: 100%;
+}
+:is(__TREE__, __FIRST__, __KEPT__, __RETURNED__, __FLOW__) thead th {
+  white-space: normal;
+  font-size: 13px;
+  color: #505d75;
+  vertical-align: bottom;
+}
+:is(__TREE__, __FIRST__, __KEPT__, __RETURNED__, __FLOW__) tbody td {
+  font-size: clamp(14px, 1.1vw, 23px);
+  font-weight: 650;
+  color: #202945;
+  white-space: nowrap;
+  font-variant-numeric: tabular-nums;
+}
+__TREE__ tbody td:nth-child(2) {
+  font-size: clamp(20px, 1.6vw, 34px);
+  color: var(--accent);
+}
+:is(__FIRST__, __KEPT__, __RETURNED__) tbody td:is(:first-child, :last-child),
+__FLOW__ tbody td:last-child {
+  color: var(--accent);
+}
+__FLOW__ tbody td:nth-child(4) { color: #a64e3c; }
+
+.grid-row:has(__TREE__) { position: relative; }
+.grid-row:has(__TREE__)::after {
+  content: "";
+  position: absolute;
+  height: 8px;
+  top: 100%;
+  left: 50%;
+  border-left: 2px solid #bac4d8;
+}
+.grid-row:has(__FIRST__) { position: relative; }
+.grid-row:has(__FIRST__)::before {
+  content: "";
+  position: absolute;
+  top: -8px;
+  height: 8px;
+  left: 16.666%;
+  right: 16.666%;
+  border: 2px solid #bac4d8;
+  border-bottom: 0;
+  border-radius: 8px 8px 0 0;
+  pointer-events: none;
+}

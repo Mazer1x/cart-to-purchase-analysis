@@ -1,0 +1,42 @@
+[
+  {
+    "file": "2019-Dec.csv",
+    "positive_purchase_rows_before": 213158,
+    "positive_purchase_rows_after": 213049,
+    "removed_extra_copies": 109,
+    "distinct_user_purchase_times": 29379,
+    "raw_clean_user_time_sets_identical": true
+  },
+  {
+    "file": "2019-Nov.csv",
+    "positive_purchase_rows_before": 322400,
+    "positive_purchase_rows_after": 322253,
+    "removed_extra_copies": 147,
+    "distinct_user_purchase_times": 37210,
+    "raw_clean_user_time_sets_identical": true
+  },
+  {
+    "file": "2019-Oct.csv",
+    "positive_purchase_rows_before": 245604,
+    "positive_purchase_rows_after": 245261,
+    "removed_extra_copies": 343,
+    "distinct_user_purchase_times": 29923,
+    "raw_clean_user_time_sets_identical": true
+  },
+  {
+    "file": "2020-Feb.csv",
+    "positive_purchase_rows_before": 241958,
+    "positive_purchase_rows_after": 241849,
+    "removed_extra_copies": 109,
+    "distinct_user_purchase_times": 29901,
+    "raw_clean_user_time_sets_identical": true
+  },
+  {
+    "file": "2020-Jan.csv",
+    "positive_purchase_rows_before": 263760,
+    "positive_purchase_rows_after": 263570,
+    "removed_extra_copies": 190,
+    "distinct_user_purchase_times": 32963,
+    "raw_clean_user_time_sets_identical": true
+  }
+]
